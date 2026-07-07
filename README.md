@@ -2,8 +2,6 @@
 
 A self-directed project to gain hands-on SIEM/endpoint security tooling experience by deploying Wazuh (open-source SIEM/XDR) against a real Windows 11 endpoint, then using it to drive two concrete security improvements: CIS benchmark hardening and critical vulnerability remediation.
 
-Built as part of ongoing GRC/Blue Team portfolio development while completing a Master of Cybersecurity (Cyber Defence) at the University of Queensland.
-
 ## Why this project
 
 Most entry-level cybersecurity coursework covers theory and simulated exercises. This project was built to close a specific gap: hands-on experience with a real SIEM/XDR platform, applied to a real (not simulated) endpoint, with measurable before/after results.
