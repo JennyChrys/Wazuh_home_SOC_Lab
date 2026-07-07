@@ -2,6 +2,8 @@
 
 A self-directed project to gain hands-on SIEM/endpoint security tooling experience by deploying Wazuh (open-source SIEM/XDR) against a real Windows 11 endpoint, then using it to drive two concrete security improvements: CIS benchmark hardening and critical vulnerability remediation.
 
+Built as part of ongoing GRC/Blue Team portfolio development while completing a Master of Cybersecurity (Cyber Defence) at the University of Queensland.
+
 ## Why this project
 
 Most entry-level cybersecurity coursework covers theory and simulated exercises. This project was built to close a specific gap: hands-on experience with a real SIEM/XDR platform, applied to a real (not simulated) endpoint, with measurable before/after results.
@@ -22,14 +24,12 @@ Most entry-level cybersecurity coursework covers theory and simulated exercises.
 - Deployed the Wazuh agent onto a real Windows 11 endpoint (not a VM) via the dashboard's guided agent installer
 - Verified agent connectivity — confirmed "Active" status in the Wazuh dashboard
 
-![Agent connected](screenshots/01-agent-connected.webp)
-
 ### 2. CIS Benchmark hardening (Configuration Assessment)
 Used Wazuh's built-in Security Configuration Assessment (SCA) module to run the **CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0** (482 individual checks) against the endpoint.
 
 **Baseline:**
 
-![CIS baseline](screenshots/02-cis-baseline-27pct.webp)
+![CIS baseline](Screenshot%202026-07-07%20093345.png)
 
 - 128/482 passed (27%)
 
@@ -58,9 +58,9 @@ Rather than chasing 100% compliance (unrealistic and inappropriate for a persona
 
 **After remediation:**
 
-![CIS after](screenshots/03-cis-after-132passed.webp)
+![CIS after](Screenshot%202026-07-07%20095930.png)
 
-- 132/482 passed, up from 128 — with additional fixes applied afterward bringing the working score to **29%**
+- **138/482 passed, up from 128 — score improved from 27% to 29%**
 
 This mirrors a real GRC workflow: not every control applies to every environment, and defensible, documented risk acceptance is as important as the fixes themselves.
 
@@ -69,28 +69,25 @@ Used Wazuh's Vulnerability Detection module, which continuously checks installed
 
 **Baseline — 46 Critical severity vulnerabilities identified:**
 
-![Vulnerability baseline](screenshots/05-vuln-baseline-46critical.webp)
+![Vulnerability baseline](Screenshot%202026-07-07%20095856.png)
 
 - 45 CVEs in an outdated Google Chrome installation
 - 1 CVE in Microsoft Visual Studio Code
 
-**Remediation step 1 — updated Chrome to the latest version:**
+**Remediation:** updated both Google Chrome and Visual Studio Code to their latest versions, then triggered a rescan.
 
-![After Chrome update](screenshots/06-vuln-after-chrome-1critical.webp)
+**Final state:**
 
-- Critical count dropped from 46 → 1
+![Vulnerability final](Screenshot%202026-07-07%20100507.png)
 
-**Remediation step 2 — updated VS Code to the latest version:**
-
-![Final state](screenshots/07-vuln-final-0critical.webp)
-
-- Critical count: **46 → 0**
+- **Critical severity: 46 → 0**
+- One residual Low-severity finding remains (CVE-2026-49854) — logged for future review rather than immediately patched, since Low-severity findings don't warrant the same urgency as Critical ones in a real triage workflow
 
 ## Key takeaways
 
 - Deployed and configured a real SIEM/XDR platform (Wazuh) end-to-end: manager, agent, dashboard
 - Ran and interpreted a CIS benchmark compliance scan, and understood *why* not every failed control should be "fixed" — some require documented risk acceptance instead
-- Used a vulnerability detection module to identify and remediate real, unpatched CVEs on a live endpoint
+- Used a vulnerability detection module to identify and remediate real, unpatched CVEs on a live endpoint, prioritizing Critical severity first — mirroring real vulnerability management triage
 - Practiced translating security findings into a clear before/after narrative — a core GRC and Blue Team communication skill
 
 ## Next steps
@@ -98,6 +95,7 @@ Used Wazuh's Vulnerability Detection module, which continuously checks installed
 - Configure real-time File Integrity Monitoring on user directories
 - Add a network-based detection layer (Security Onion) alongside the endpoint-focused Wazuh setup
 - Simulate a MITRE ATT&CK technique (e.g., via Atomic Red Team) and document detection coverage
+- Investigate and address the remaining Low-severity CVE
 
 ---
 
